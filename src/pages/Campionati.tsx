@@ -928,7 +928,7 @@ function TeamStandings({
         {rows.length === 0 && <p className="px-3.5 py-2.5 text-[12.5px] text-[rgba(251,243,222,0.50)]">Nessuna squadra iscritta.</p>}
       </div>
       <p className="mt-2 text-[11px] text-[rgba(251,243,222,0.50)]">
-        A pari punti: meno partite giocate (PG), poi scontri diretti, poi differenza game (DG).
+        A pari punti: meno partite giocate (PG), poi scontri diretti (solo se le squadre pari si sono già affrontate tutte tra loro), poi differenza game (DG).
       </p>
 
       {!isAdmin && (

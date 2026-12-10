@@ -24,4 +24,6 @@ export type RankedEntry<T> = T & {
 
 export function computeGamesByTeam(matches: readonly RankableMatch[]): Map<string, { gamesWon: number; gamesLost: number }>;
 
+export function headToHead(teamIds: readonly string[], matches: readonly RankableMatch[]): { points: Map<string, number>; complete: boolean };
+
 export function rankStandings<T extends RankableEntry>(entries: readonly T[], matches?: readonly RankableMatch[]): RankedEntry<T>[];
