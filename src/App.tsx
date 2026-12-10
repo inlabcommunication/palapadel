@@ -10,6 +10,7 @@ import { canTrackAnalytics, configureAnalyticsContext, trackAnalyticsEvent } fro
 import { bindForegroundNotificationTracking } from "./lib/notificationClient";
 import { isSuperAdminWorkspacePath } from "./lib/superAdminRoutes";
 import { OfflineIndicator } from "./components/OfflineIndicator";
+import { UpdateAvailableBanner } from "./components/UpdateAvailableBanner";
 import { AppErrorBoundary } from "./components/AppErrorBoundary";
 import { AppFooter } from "./components/AppFooter";
 
@@ -105,12 +106,13 @@ export default function App() {
   );
 
   if (appUser?.role === "superAdmin" && isSuperAdminWorkspacePath(location.pathname)) {
-    return <AppErrorBoundary><OfflineIndicator /><SuperAdminShell>{routes}</SuperAdminShell></AppErrorBoundary>;
+    return <AppErrorBoundary><OfflineIndicator /><UpdateAvailableBanner /><SuperAdminShell>{routes}</SuperAdminShell></AppErrorBoundary>;
   }
 
   return (
     <AppErrorBoundary><div className="min-h-screen max-w-[480px] mx-auto flex flex-col bg-[#123008]">
       <OfflineIndicator />
+      <UpdateAvailableBanner />
       <TopBar />
       <main className="flex-1 pb-24">{routes}</main>
       <AppFooter />
