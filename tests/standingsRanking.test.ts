@@ -69,3 +69,40 @@ test("i vecchi risultati senza set contano per gli scontri diretti ma non per i 
   assert.deepEqual(order(rows), ["B", "A"]);
   assert.equal(rows[0].gamesDiff, 0);
 });
+
+test("scontri diretti solo se le squadre pari si sono già affrontate tutte (caso reale Serie C)", () => {
+  // Quattro squadre a 10 punti: Punto 3 non ha ancora incontrato le altre tre.
+  const matches = [
+    match("PadelArtisti", "Crystal", [[4, 6], [6, 3], [4, 6]]), // 1-2
+    match("Buonanotte", "Crystal", [[6, 4], [3, 6], [6, 4]]), // 2-1
+    // altre partite contro squadre fuori dal gruppo, per la differenza game
+    match("Punto3", "X1", [[6, 0], [6, 0]]),
+    match("Punto3", "X2", [[6, 1], [6, 1]]),
+    match("Crystal", "X3", [[6, 4], [6, 4]]),
+    match("Buonanotte", "X4", [[6, 3], [6, 4]]),
+    match("PadelArtisti", "X5", [[6, 2], [6, 2]]),
+  ];
+  const entries = ["Crystal", "Buonanotte", "PadelArtisti", "Punto3"].map((id) => entry(id, 10, 5));
+  const rows = rankStandings(entries, matches);
+  // Mini-girone incompleto: decide la differenza game, Punto 3 (+22) è primo.
+  assert.equal(rows[0].teamId, "Punto3");
+  assert.ok(rows.every((row) => row.headToHeadPoints === 0));
+  const diffs = rows.map((row) => row.gamesDiff);
+  assert.deepEqual(diffs, [...diffs].sort((a, b) => b - a));
+});
+
+test("con il mini-girone completo gli scontri diretti contano ancora", () => {
+  const matches = [
+    match("A", "B", [[6, 4], [6, 4]]),
+    match("B", "C", [[6, 0], [6, 0]]),
+    match("C", "A", [[6, 4], [6, 4]]),
+    match("A", "D", [[6, 4], [6, 4]]),
+    match("B", "D", [[6, 4], [6, 4]]),
+    match("C", "D", [[3, 6], [3, 6]]),
+  ];
+  // Tutti e quattro pari a punti e partite (valori di classifica dati), tutti si sono affrontati.
+  const rows = rankStandings(["A", "B", "C", "D"].map((id) => entry(id, 6, 3)), matches);
+  // Punti diretti: A 6, B 6, C 3, D 3 → A e B davanti a C e D.
+  assert.deepEqual(rows.slice(0, 2).map((r) => r.teamId).sort(), ["A", "B"]);
+  assert.ok(rows[0].headToHeadPoints === 6 && rows[3].headToHeadPoints === 3);
+});
