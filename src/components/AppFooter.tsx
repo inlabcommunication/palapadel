@@ -12,7 +12,7 @@ export function AppFooter() {
         className="mx-auto flex max-w-md items-center justify-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#BBFF5E]"
       >
         <img
-          src="/inlab-communication.png"
+          src="/inlab-communication-v2.png"
           alt="InLab Communication"
           className="h-20 w-20 shrink-0 rounded-xl border border-[rgba(251,243,222,0.16)] object-cover"
         />
